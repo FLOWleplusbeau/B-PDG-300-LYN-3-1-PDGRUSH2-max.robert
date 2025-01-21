@@ -6,9 +6,9 @@
 */
 
 #include <stdio.h>
-#include "../include/new.h"
-#include "../include/point.h"
-#include "../include/vertex.h"
+#include "../../include/new.h"
+#include "../../include/point.h"
+#include "../../include/vertex.h"
 
 int         main(void)
 {

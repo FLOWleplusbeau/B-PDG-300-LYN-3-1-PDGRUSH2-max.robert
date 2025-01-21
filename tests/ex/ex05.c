@@ -6,9 +6,9 @@
 */
 
 #include <stdio.h>
-#include "../include/array.h"
-#include "../include/int.h"
-#include "../include/new.h"
+#include "../../include/array.h"
+#include "../../include/int.h"
+#include "../../include/new.h"
 
 int         main(void)
 {
