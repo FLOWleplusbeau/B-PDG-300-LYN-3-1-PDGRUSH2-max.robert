@@ -27,4 +27,3 @@ struct Iterator_s
 #define incr(it)           ((Iterator *)it)->__incr__(it)
 #define getval(it)         ((Iterator *)it)->__getval__(it)
 #define setval(it, ...)    ((Iterator *)it)->__setval__(it, __VA_ARGS__)
-

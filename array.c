@@ -7,9 +7,9 @@
 
 #include <stdlib.h>
 #include <stdarg.h>
-#include "raise.h"
-#include "array.h"
-#include "new.h"
+#include "include/raise.h"
+#include "include/array.h"
+#include "include/new.h"
 
 typedef struct
 {
