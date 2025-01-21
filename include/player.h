@@ -7,6 +7,6 @@
 
 #pragma once
 
-# include "object.h"
+#include "object.h"
 
 extern const Class  *Player;
