@@ -6,9 +6,9 @@
 */
 
 #include <stdio.h>
-#include "array.h"
-#include "int.h"
-#include "new.h"
+#include "../array.h"
+#include "../int.h"
+#include "../new.h"
 
 int         main(void)
 {
@@ -29,4 +29,3 @@ int         main(void)
     delete(array);
     return (0);
 }
-

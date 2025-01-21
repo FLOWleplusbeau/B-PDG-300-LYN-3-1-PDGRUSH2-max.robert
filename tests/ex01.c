@@ -5,8 +5,8 @@
 ** Exercice 01
 */
 
-#include "new.h"
-#include "player.h"
+#include "../new.h"
+#include "../player.h"
 
 int         main(void)
 {
