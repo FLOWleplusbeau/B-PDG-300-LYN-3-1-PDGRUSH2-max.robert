@@ -1,6 +1,6 @@
 ##
 ## EPITECH PROJECT, 2025
-## Day05
+## Rush2
 ## File description:
 ## Makefile
 ##
