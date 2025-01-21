@@ -26,8 +26,6 @@ CFLAGS	=	-std=gnu17 -Wall -Wextra
 
 clean_coverage:
 	$(RM) *.gcda *.gcno
-	$(RM) $(shell find . -name "*.gcda")
-	$(RM) $(shell find . -name "*.gcno")
 
 tests_run: clean_coverage
 	$(CC) $(TEST_SRCS) $(SRCS) -o $(TEST_BIN) $(TEST_FLAGS) -I$(HRCS)
