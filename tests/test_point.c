@@ -7,7 +7,6 @@
 
 #include <criterion/criterion.h>
 #include <criterion/internal/assert.h>
-#include <signal.h>
 #include <threads.h>
 
 #include "../include/new.h"
