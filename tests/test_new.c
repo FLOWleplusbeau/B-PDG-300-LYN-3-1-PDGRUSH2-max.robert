@@ -33,3 +33,8 @@ Test(new, test_class_no_ctor)
 
     delete(error);
 }
+
+Test(va_new, test_va_new_null, .signal = SIGABRT)
+{
+    Object  *player = va_new(NULL, NULL);
+}
