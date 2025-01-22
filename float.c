@@ -13,12 +13,12 @@
 typedef struct
 {
     Class   base;
-    float     f;
+    double   f;
 }   FloatClass;
 
 static void Float_ctor(FloatClass *this, va_list *args)
 {
-    this->f = va_arg(*args, float);
+    this->f = va_arg(*args, double);
 }
 
 static void Float_dtor(FloatClass *this)

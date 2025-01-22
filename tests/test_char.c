@@ -21,107 +21,107 @@ typedef struct
 
 Test(Char_ctor, test_new_int)
 {
-    Object *int_obj = new(Char, 1);
+    Object *char_obj = new(Char, 1);
 
-    delete(int_obj);
+    delete(char_obj);
 }
 
 Test(Char_dtor, test_delete_int)
 {
-    Object *int_obj = new(Char, 1);
+    Object *char_obj = new(Char, 1);
 
-    delete(int_obj);
+    delete(char_obj);
 }
 
 Test(Char_add, test_int_add)
 {
-    CharClass *int_obj1 = new(Char, 1);
-    CharClass *int_obj2 = new(Char, 1);
-    CharClass *int_obj3 = addition(int_obj1, int_obj2);
+    CharClass *char_obj1 = new(Char, 1);
+    CharClass *char_obj2 = new(Char, 1);
+    CharClass *char_obj3 = addition(char_obj1, char_obj2);
 
-    cr_assert_eq(int_obj3->value, 1 + 1);
+    cr_assert_eq(char_obj3->value, 1 + 1);
 
-    delete(int_obj1);
-    delete(int_obj2);
-    delete(int_obj3);
+    delete(char_obj1);
+    delete(char_obj2);
+    delete(char_obj3);
 }
 
 Test(Char_sub, test_int_sub)
 {
-    CharClass *int_obj1 = new(Char, 1);
-    CharClass *int_obj2 = new(Char, 1);
-    CharClass *int_obj3 = subtraction(int_obj1, int_obj2);
+    CharClass *char_obj1 = new(Char, 1);
+    CharClass *char_obj2 = new(Char, 1);
+    CharClass *char_obj3 = subtraction(char_obj1, char_obj2);
 
-    cr_assert_eq(int_obj3->value, 1 - 1);
+    cr_assert_eq(char_obj3->value, 1 - 1);
 
-    delete(int_obj1);
-    delete(int_obj2);
-    delete(int_obj3);
+    delete(char_obj1);
+    delete(char_obj2);
+    delete(char_obj3);
 }
 
 Test(Char_mul, test_int_mul)
 {
-    CharClass *int_obj1 = new(Char, 1);
-    CharClass *int_obj2 = new(Char, 1);
-    CharClass *int_obj3 = multiplication(int_obj1, int_obj2);
+    CharClass *char_obj1 = new(Char, 1);
+    CharClass *char_obj2 = new(Char, 1);
+    CharClass *char_obj3 = multiplication(char_obj1, char_obj2);
 
-    cr_assert_eq(int_obj3->value, 1 * 1);
+    cr_assert_eq(char_obj3->value, 1 * 1);
 
-    delete(int_obj1);
-    delete(int_obj2);
-    delete(int_obj3);
+    delete(char_obj1);
+    delete(char_obj2);
+    delete(char_obj3);
 }
 
 Test(Char_div, test_int_div)
 {
-    CharClass *int_obj1 = new(Char, 1);
-    CharClass *int_obj2 = new(Char, 1);
-    CharClass *int_obj3 = division(int_obj1, int_obj2);
+    CharClass *char_obj1 = new(Char, 1);
+    CharClass *char_obj2 = new(Char, 1);
+    CharClass *char_obj3 = division(char_obj1, char_obj2);
 
-    cr_assert_eq(int_obj3->value, 1 / 1);
+    cr_assert_eq(char_obj3->value, 1 / 1);
 
-    delete(int_obj1);
-    delete(int_obj2);
-    delete(int_obj3);
+    delete(char_obj1);
+    delete(char_obj2);
+    delete(char_obj3);
 }
 
 Test(Char_div, test_int_div_by_zero, .signal = SIGABRT)
 {
-    CharClass *int_obj1 = new(Char, 1);
-    CharClass *int_obj2 = new(Char, 0);
-    CharClass *int_obj3 = division(int_obj1, int_obj2);
+    CharClass *char_obj1 = new(Char, 1);
+    CharClass *char_obj2 = new(Char, 0);
+    CharClass *char_obj3 = division(char_obj1, char_obj2);
 }
 
 Test(Char_eq, test_int_eq)
 {
-    CharClass *int_obj1 = new(Char, 1);
-    CharClass *int_obj2 = new(Char, 1);
+    CharClass *char_obj1 = new(Char, 1);
+    CharClass *char_obj2 = new(Char, 1);
 
-    cr_assert(eq(int_obj1, int_obj2));
+    cr_assert(eq(char_obj1, char_obj2));
 
-    delete(int_obj1);
-    delete(int_obj2);
+    delete(char_obj1);
+    delete(char_obj2);
 }
 
 
 Test(Char_gt, test_int_gt)
 {
-    CharClass *int_obj1 = new(Char, 2);
-    CharClass *int_obj2 = new(Char, 1);
+    CharClass *char_obj1 = new(Char, 2);
+    CharClass *char_obj2 = new(Char, 1);
 
-    cr_assert(gt(int_obj1, int_obj2));
+    cr_assert(gt(char_obj1, char_obj2));
 
-    delete(int_obj1);
-    delete(int_obj2);
+    delete(char_obj1);
+    delete(char_obj2);
 }
 
 Test(Char_lt, test_int_lt)
 {
-    CharClass *int_obj1 = new(Char, 1);
-    CharClass *int_obj2 = new(Char, 2);
+    CharClass *char_obj1 = new(Char, 1);
+    CharClass *char_obj2 = new(Char, 2);
 
-    cr_assert(lt(int_obj1, int_obj2));
+    cr_assert(lt(char_obj1, char_obj2));
 
-    delete(int_obj1);
-    delete(int_obj2);
+    delete(char_obj1);
+    delete(char_obj2);
 }
