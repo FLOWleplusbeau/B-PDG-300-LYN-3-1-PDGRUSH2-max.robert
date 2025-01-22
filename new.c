@@ -6,10 +6,18 @@
 */
 
 #include "include/new.h"
+#include <stdlib.h>
 
 Object *new(const Class *class, ...)
 {
-    return NULL;
+    Object *ptr = malloc(class->__size__);
+
+    if (!ptr) {
+        raise("Out of memory");
+        return NULL;
+    }
+    class->__ctor__(ptr, NULL);
+    return ptr;
 }
 
 Object *va_new(const Class *class, va_list* ap)
@@ -19,5 +27,5 @@ Object *va_new(const Class *class, va_list* ap)
 
 void delete(Object *ptr)
 {
-    return;
+    free(ptr);
 }

@@ -35,12 +35,9 @@ tests_run: clean_coverage
 
 func:
 	$(CC) $(SRCS) tests/ex/ex0$(num).c -o $(TEST_BIN) -I$(HRCS)
-	./$(TEST_BIN)
-	$(MAKE) fclean
 
 clean:
 	$(RM) -f $(OBJS)
-	$(RM) -f $(shell find . -name "*.o")
 
 fclean: clean clean_coverage
 	$(RM) -f $(TARGET)
