@@ -8,7 +8,7 @@
 #include "../../include/new.h"
 #include "../../include/player.h"
 
-int         main(void)
+int main(void)
 {
     Object  *player = new(Player);
 

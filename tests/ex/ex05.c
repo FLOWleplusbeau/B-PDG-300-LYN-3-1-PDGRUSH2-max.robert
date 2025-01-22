@@ -10,7 +10,7 @@
 #include "../../include/int.h"
 #include "../../include/new.h"
 
-int         main(void)
+int main(void)
 {
     Object  *array = new(Array, 10, Int, 0);
     Object  *it = begin(array);
