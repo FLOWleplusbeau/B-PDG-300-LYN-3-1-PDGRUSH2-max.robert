@@ -9,14 +9,19 @@
 #include <stdlib.h>
 #include <string.h>
 
+
 Object *new(const Class *class, ...)
 {
     Class *ptr = malloc(class->__size__);
+    va_list args;
 
     if (!ptr)
         raise("Out of memory");
+    va_start(args, class);
     memcpy(ptr, class, class->__size__);
-    class->__ctor__(ptr, NULL);
+    if (class->__ctor__ != NULL)
+        class->__ctor__(ptr, &args);
+    va_end(args);
     return ptr;
 }
 

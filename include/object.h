@@ -26,7 +26,7 @@ typedef struct {
     ctor_t              __ctor__;   // ex01
     dtor_t              __dtor__;   // ex01
     to_string_t         __str__;    // ex02
-    binary_operator_t   __add__;    // ex03
+    binary_operator_t   __add__;    // ex03 
     binary_operator_t   __sub__;    // ex03
     binary_operator_t   __mul__;    // ex04
     binary_operator_t   __div__;    // ex04
