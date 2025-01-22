@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include <stdarg.h>
+#include "include/new.h"
 #include "include/point.h"
 
 typedef struct
@@ -34,6 +35,22 @@ static char *Point_to_string(PointClass *this)
     return str;
 }
 
+static Object *Point_addition(const Object *this, const Object *other)
+{
+    int newX = ((PointClass *)this)->x + ((PointClass *)other)->x;
+    int newY = ((PointClass *)this)->y + ((PointClass *)other)->y;
+
+    return new(Point, newX, newY);
+}
+
+static Object *Point_subtractions(const Object *this, const Object *other)
+{
+    int newX = ((PointClass *)this)->x - ((PointClass *)other)->x;
+    int newY = ((PointClass *)this)->y - ((PointClass *)other)->y;
+
+    return new(Point, newX, newY);
+}
+
 static const PointClass _description = {
     {   /* Class struct */
         .__size__ = sizeof(PointClass),
@@ -41,8 +58,8 @@ static const PointClass _description = {
         .__ctor__ = (ctor_t)&Point_ctor,
         .__dtor__ = (dtor_t)&Point_dtor,
         .__str__ = (to_string_t)&Point_to_string,
-        .__add__ = NULL,    /* Implement this method for exercice 03 */
-        .__sub__ = NULL,    /* Implement this method for exercice 03 */
+        .__add__ = (binary_operator_t)&Point_addition,    /* Implement this method for exercice 03 */
+        .__sub__ = (binary_operator_t)&Point_subtractions,    /* Implement this method for exercice 03 */
         .__mul__ = NULL,
         .__div__ = NULL,
         .__eq__ = NULL,
