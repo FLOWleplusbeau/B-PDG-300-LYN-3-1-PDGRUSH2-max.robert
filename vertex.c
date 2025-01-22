@@ -5,6 +5,7 @@
 ** vertex
 */
 
+#define _GNU_SOURCE
 #include <stdio.h>
 #include <stdarg.h>
 #include "include/vertex.h"
@@ -28,20 +29,23 @@ static void Vertex_dtor(VertexClass *this)
     (void)this;
 }
 
-static char *Vertex_to_string(VertexClass *this)
+static char *Vertex_str(VertexClass *this)
 {
-    unsigned long size  = 15 * sizeof(char) + 4 * sizeof(int);
-    char *str = malloc(size);
+    char *ans;
 
-    snprintf(str, size, "<Vertex (%d, %d, %d)>", this->x, this->y, this->z);
-    return str;
+    asprintf(&ans, "<%s (%d, %d, %d)>",
+    this->base.__name__,
+    this->x,
+    this->y,
+    this->z);
+    return ans;
 }
 
 static Object *Vertex_add(Object *v1, Object *v2)
 {
     VertexClass *new1 = (VertexClass *)v1;
     VertexClass *new2 = (VertexClass *)v2;
-    
+
     return new(
         Vertex,
         new1->x + new2->x,
@@ -69,7 +73,7 @@ static const VertexClass _description = {
         .__name__ = "Vertex",
         .__ctor__ = (ctor_t)&Vertex_ctor,
         .__dtor__ = (dtor_t)&Vertex_dtor,
-        .__str__ = (to_string_t)&Vertex_to_string,
+        .__str__ = (to_string_t)&Vertex_str,
         .__add__ = (binary_operator_t)&Vertex_add,
         .__sub__ = (binary_operator_t)&Vertex_sub,
         .__mul__ = NULL,

@@ -26,7 +26,7 @@ Test(Point_dtor, test_delete_point)
     delete(point);
 }
 
-Test(Point_to_string, test_point_to_string)
+Test(Point_str, test_point_str)
 {
     Object *point = new(Point, 42, -42);
     char *str = str(point);
@@ -36,7 +36,7 @@ Test(Point_to_string, test_point_to_string)
     delete(point);
 }
 
-Test(Point_to_string, test_point_to_string_big_int)
+Test(Point_str, test_point_str_big_int)
 {
     Object *point = new(Point, 123456789, -123456789);
     char *str = str(point);
@@ -46,7 +46,7 @@ Test(Point_to_string, test_point_to_string_big_int)
     delete(point);
 }
 
-Test(Point_addition, test_point_addition)
+Test(Point_add, test_point_add)
 {
     Object *point1 = new(Point, 1, 1);
     Object *point2 = new(Point, 1, 1);
@@ -60,7 +60,7 @@ Test(Point_addition, test_point_addition)
     delete(point3);
 }
 
-Test(Point_subtraction, test_point_subtraction)
+Test(Point_sub, test_point_sub)
 {
     Object *point1 = new(Point, 1, 1);
     Object *point2 = new(Point, 1, 1);
