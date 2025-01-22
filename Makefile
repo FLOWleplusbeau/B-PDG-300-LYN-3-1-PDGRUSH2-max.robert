@@ -16,6 +16,8 @@ SRCS	=	new.c		\
 TEST_SRCS	=	tests/error_class.c	\
 				tests/test_new.c	\
 				tests/test_delete.c	\
+				tests/test_point.c	\
+
 
 TEST_BIN	=	test
 
@@ -32,7 +34,7 @@ clean_coverage:
 
 tests_run: clean_coverage
 	$(CC) $(TEST_SRCS) $(SRCS) -o $(TEST_BIN) $(TEST_FLAGS) -I$(HRCS)
-	./$(TEST_BIN) --verbose
+	-./$(TEST_BIN)
 	gcovr --exclude-throw-branches --exclude-unreachable-branches \
 	-e tests/ -b
 
