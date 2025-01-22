@@ -5,7 +5,7 @@
 ## Makefile
 ##
 
-CC	=	gcc	-g3
+CC	=	gcc
 
 SRCS	=	new.c		\
 			player.c	\
@@ -13,7 +13,9 @@ SRCS	=	new.c		\
 			point.c		\
 			vertex.c	\
 
-TEST_SRCS	=	tests/test_new.c	\
+TEST_SRCS	=	tests/error_class.c	\
+				tests/test_new.c	\
+				tests/test_delete.c	\
 
 TEST_BIN	=	test
 
@@ -23,7 +25,7 @@ HRCS	=	include
 
 OBJS	=	$(SRCS:.c=.o)
 
-CFLAGS	=	-std=gnu17 -Wall -Wextra
+CFLAGS	=	-std=gnu17 -Wall -Wextra -g3
 
 clean_coverage:
 	$(RM) *.gcda *.gcno
@@ -35,7 +37,7 @@ tests_run: clean_coverage
 	-e tests/ -b
 
 func:
-	$(CC) $(SRCS) tests/ex/ex0$(num).c -o $(TEST_BIN) -I$(HRCS)
+	$(CC) $(SRCS) tests/ex/ex0$(num).c -o $(TEST_BIN) -I$(HRCS) $(CFLAGS)
 
 clean:
 	$(RM) -f $(OBJS)
