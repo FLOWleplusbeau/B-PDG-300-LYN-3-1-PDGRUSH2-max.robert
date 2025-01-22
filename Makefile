@@ -24,6 +24,7 @@ TEST_SRCS	=	tests/error_class.c	\
 				tests/test_int.c	\
 				tests/test_char.c	\
 				tests/test_float.c	\
+				tests/test_array.c
 
 TEST_BIN	=	test
 
