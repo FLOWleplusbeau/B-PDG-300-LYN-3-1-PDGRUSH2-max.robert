@@ -27,5 +27,7 @@ Object *va_new(const Class *class, va_list* ap)
 
 void delete(Object *ptr)
 {
+    if (((Class *)ptr)->__dtor__ != NULL)
+        ((Class *)ptr)->__dtor__(ptr);
     free(ptr);
 }
