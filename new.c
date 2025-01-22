@@ -29,7 +29,7 @@ Object *new(const Class *class, ...)
     return ptr;
 }
 
-Object *va_new(const Class *class, va_list* ap)
+Object *va_new(const Class *class, va_list *ap)
 {
     return NULL;
 }
