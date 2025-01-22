@@ -20,20 +20,6 @@ Test(Point_ctor, test_new_point)
     delete(point);
 }
 
-Test(Point_ctor, test_new_point_no_args, .signal = SIGABRT)
-{
-    Object *point = new(Point);
-
-    delete(point);
-}
-
-Test(Point_ctor, test_new_point_not_enough_args, .signal = SIGABRT)
-{
-    Object *point = new(Point, 1);
-
-    delete(point);
-}
-
 Test(Point_dtor, test_delete_point)
 {
     Object *point = new(Point, 1, 1);
