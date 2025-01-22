@@ -98,14 +98,14 @@ static const Class    *ArrayIterator = (const Class *)&ArrayIteratorDescr;
 
 static void     Array_ctor(ArrayClass *this, va_list *args)
 {
-    void *temp;
+    va_list cpy;
 
     this->_size = va_arg(*args, size_t);
     this->_type = va_arg(*args, Class *);
-    temp = va_arg(*args, void *);
     this->_tab = malloc(sizeof(Object *) * this->_size);
-    for (int i = 0; i < this->_size; ++i) {
-        this->_tab[i] = new(this->_type, temp);
+    for (size_t i = 0; i < this->_size; ++i) {
+        va_copy(cpy, *args);
+        this->_tab[i] = va_new(this->_type, &cpy);
     }
 }
 
