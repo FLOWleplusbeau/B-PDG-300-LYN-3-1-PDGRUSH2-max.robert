@@ -11,6 +11,7 @@ SRCS	=	new.c		\
 			player.c	\
 			array.c		\
 			point.c		\
+			vertex.c	\
 
 TEST_SRCS	=	tests/test_new.c	\
 
