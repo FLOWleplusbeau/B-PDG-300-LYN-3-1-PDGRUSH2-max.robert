@@ -48,6 +48,5 @@ static const IntClass _description = {
         .__gt__ = NULL,
         .__lt__ = NULL
     },
-    .x = 0,
-    .y = 0
+    .value = 0
 };

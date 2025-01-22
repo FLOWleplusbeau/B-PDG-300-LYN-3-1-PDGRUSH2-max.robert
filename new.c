@@ -30,7 +30,17 @@ Object *new(const Class *class, ...)
 
 Object *va_new(const Class *class, va_list *ap)
 {
-    return NULL;
+    Class *ptr;
+
+    if (!class)
+        raise("Class is NULL");
+    ptr = malloc(class->__size__);
+    if (!ptr)
+        raise("Out of memory");
+    memcpy(ptr, class, class->__size__);
+    if (class->__ctor__)
+        class->__ctor__(ptr, ap);
+    return ptr;
 }
 
 void delete(Object *ptr)
