@@ -13,8 +13,9 @@ SRCS	=	new.c		\
 			point.c		\
 			vertex.c	\
 
-TEST_SRCS	=	tests/test_new.c	\
-				tests/error_class.c		\
+TEST_SRCS	=	tests/error_class.c	\
+				tests/test_new.c	\
+				tests/test_delete.c	\
 
 TEST_BIN	=	test
 
