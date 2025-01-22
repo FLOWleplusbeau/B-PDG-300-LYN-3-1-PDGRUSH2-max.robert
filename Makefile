@@ -12,6 +12,7 @@ SRCS	=	new.c		\
 			array.c		\
 			point.c		\
 			vertex.c	\
+			char.c		\
 
 TEST_SRCS	=	tests/error_class.c	\
 				tests/test_new.c	\
