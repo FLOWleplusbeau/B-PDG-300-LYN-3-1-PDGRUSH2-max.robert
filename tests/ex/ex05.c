@@ -15,13 +15,20 @@ int main(void)
     Object  *array = new(Array, 10, Int, 0);
     Object  *it = begin(array);
     Object  *it_end = end(array);
+    char *str;
 
     printf("array size: %zu\n", len(array));
     setitem(array, 5, 12);
     setitem(array, 6, 13);
+    setitem(array, 6, 19);
+
+    setval(it, 42);
     while (lt(it, it_end))
     {
-        printf("%s\n", str(getval(it)));
+        setval(it, 43);
+        str = str(getval(it));
+        printf("%s\n", str);
+        free(str);
         incr(it);
     }
     delete(it);
