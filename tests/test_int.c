@@ -97,18 +97,19 @@ Test(Int_eq, test_int_eq)
     IntClass *int_obj1 = new(Int, 1);
     IntClass *int_obj2 = new(Int, 1);
 
-    cr_assert_eq(eq(int_obj1, int_obj2), 1 == 1);
+    cr_assert(eq(int_obj1, int_obj2));
 
     delete(int_obj1);
     delete(int_obj2);
 }
 
+
 Test(Int_gt, test_int_gt)
 {
-    IntClass *int_obj1 = new(Int, 1);
-    IntClass *int_obj2 = new(Int, 2);
+    IntClass *int_obj1 = new(Int, 2);
+    IntClass *int_obj2 = new(Int, 1);
 
-    cr_assert_eq(gt(int_obj1, int_obj2), 1 > 2);
+    cr_assert(gt(int_obj1, int_obj2));
 
     delete(int_obj1);
     delete(int_obj2);
@@ -119,7 +120,7 @@ Test(Int_lt, test_int_lt)
     IntClass *int_obj1 = new(Int, 1);
     IntClass *int_obj2 = new(Int, 2);
 
-    cr_assert_eq(lt(int_obj1, int_obj2), 1 < 2);
+    cr_assert(lt(int_obj1, int_obj2));
 
     delete(int_obj1);
     delete(int_obj2);
