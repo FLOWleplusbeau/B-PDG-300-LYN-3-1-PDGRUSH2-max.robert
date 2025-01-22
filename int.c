@@ -124,6 +124,6 @@ static const IntClass _description = {
         .__lt__ = (binary_comparator_t)&Int_lt
     },
     .i = 0
-}
+};
 
 const Class   *Int = (const Class *)&_description;
