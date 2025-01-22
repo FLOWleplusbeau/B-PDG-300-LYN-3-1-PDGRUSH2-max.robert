@@ -36,49 +36,37 @@ static char *Float_str(FloatClass *this)
     return ans;
 }
 
-static Object *Float_add(Object *f1, Object *f2)
+static Object *Float_add(FloatClass *f1, FloatClass *f2)
 {
-    FloatClass *new1 = (FloatClass *)f1;
-    FloatClass *new2 = (FloatClass *)f2;
-
     return new(
         Float,
-        new1->f + new2->f
+        f1->f + f2->f
     );
 }
 
-static Object *Float_sub(Object *f1, Object *f2)
+static Object *Float_sub(FloatClass *f1, FloatClass *f2)
 {
-    FloatClass *new1 = (FloatClass *)f1;
-    FloatClass *new2 = (FloatClass *)f2;
-
     return new(
         Float,
-        new1->f - new2->f
+        f1->f - f2->f
     );
 }
 
-static Object *Float_mul(Object *f1, Object *f2)
+static Object *Float_mul(FloatClass *f1, FloatClass *f2)
 {
-    FloatClass *new1 = (FloatClass *)f1;
-    FloatClass *new2 = (FloatClass *)f2;
-
     return new(
         Float,
-        new1->f * new2->f
+        f1->f * f2->f
     );
 }
 
-static Object *Float_div(Object *f1, Object *f2)
+static Object *Float_div(FloatClass *f1, FloatClass *f2)
 {
-    FloatClass *new1 = (FloatClass *)f1;
-    FloatClass *new2 = (FloatClass *)f2;
-
-    if (new2->f == 0)
+    if (f2->f == 0)
         raise("Division by zero");
     return new(
         Float,
-        new1->f / new2->f
+        f1->f / f2->f
     );
 }
 
