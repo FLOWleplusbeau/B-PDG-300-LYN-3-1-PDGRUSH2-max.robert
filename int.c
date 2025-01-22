@@ -26,7 +26,7 @@ static void Int_dtor(IntClass *this)
     (void)this;
 }
 
-static char *Int_to_string(IntClass *this)
+static char *Int_str(IntClass *this)
 {
     char *ans;
 
@@ -42,7 +42,7 @@ static const IntClass _description = {
         .__name__ = "Int",
         .__ctor__ = (ctor_t)&Int_ctor,
         .__dtor__ = (dtor_t)&Int_dtor,
-        .__str__ = (to_string_t)&Int_to_string,
+        .__str__ = (to_string_t)&Int_str,
         .__add__ = NULL,    /* Implement this method for exercice 03 */
         .__sub__ = NULL,    /* Implement this method for exercice 03 */
         .__mul__ = NULL,

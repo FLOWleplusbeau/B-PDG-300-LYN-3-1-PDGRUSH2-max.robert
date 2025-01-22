@@ -29,7 +29,7 @@ static void Vertex_dtor(VertexClass *this)
     (void)this;
 }
 
-static char *Vertex_to_string(VertexClass *this)
+static char *Vertex_str(VertexClass *this)
 {
     char *ans;
 
@@ -73,7 +73,7 @@ static const VertexClass _description = {
         .__name__ = "Vertex",
         .__ctor__ = (ctor_t)&Vertex_ctor,
         .__dtor__ = (dtor_t)&Vertex_dtor,
-        .__str__ = (to_string_t)&Vertex_to_string,
+        .__str__ = (to_string_t)&Vertex_str,
         .__add__ = (binary_operator_t)&Vertex_add,
         .__sub__ = (binary_operator_t)&Vertex_sub,
         .__mul__ = NULL,

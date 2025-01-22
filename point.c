@@ -28,7 +28,7 @@ static void Point_dtor(PointClass *this)
     (void)this;
 }
 
-static char *Point_to_string(PointClass *this)
+static char *Point_str(PointClass *this)
 {
     char *ans;
 
@@ -39,7 +39,7 @@ static char *Point_to_string(PointClass *this)
     return ans;
 }
 
-static Object *Point_addition(const Object *this, const Object *other)
+static Object *Point_add(const Object *this, const Object *other)
 {
     int newX = ((PointClass *)this)->x + ((PointClass *)other)->x;
     int newY = ((PointClass *)this)->y + ((PointClass *)other)->y;
@@ -47,7 +47,7 @@ static Object *Point_addition(const Object *this, const Object *other)
     return new(Point, newX, newY);
 }
 
-static Object *Point_subtractions(const Object *this, const Object *other)
+static Object *Point_sub(const Object *this, const Object *other)
 {
     int newX = ((PointClass *)this)->x - ((PointClass *)other)->x;
     int newY = ((PointClass *)this)->y - ((PointClass *)other)->y;
@@ -61,9 +61,9 @@ static const PointClass _description = {
         .__name__ = "Point",
         .__ctor__ = (ctor_t)&Point_ctor,
         .__dtor__ = (dtor_t)&Point_dtor,
-        .__str__ = (to_string_t)&Point_to_string,
-        .__add__ = (binary_operator_t)&Point_addition,
-        .__sub__ = (binary_operator_t)&Point_subtractions,
+        .__str__ = (to_string_t)&Point_str,
+        .__add__ = (binary_operator_t)&Point_add,
+        .__sub__ = (binary_operator_t)&Point_sub,
         .__mul__ = NULL,
         .__div__ = NULL,
         .__eq__ = NULL,
