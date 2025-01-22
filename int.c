@@ -5,6 +5,7 @@
 ** int
 */
 
+#define _GNU_SOURCE
 #include <stdio.h>
 #include "include/int.h"
 #include "include/new.h"
