@@ -93,9 +93,9 @@ static void     Array_ctor(ArrayClass *this, va_list *args)
 {
     void *temp;
 
-    this->_size = va_arg(args, size_t);
-    this->_type = va_arg(args, Class *);
-    temp = va_arg(args, void *);
+    this->_size = va_arg(*args, size_t);
+    this->_type = va_arg(*args, Class *);
+    temp = va_arg(*args, void *);
     this->_tab = malloc(sizeof(Object *) * this->_size);
     for (int i = 0; i < this->_size; ++i) {
         this->_tab[i] = new(this->_type, temp);
