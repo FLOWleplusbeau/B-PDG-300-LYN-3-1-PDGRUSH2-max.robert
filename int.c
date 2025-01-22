@@ -82,37 +82,28 @@ static Object *Int_div(Object *i1, Object *i2)
     );
 }
 
-static Object *Int_eq(Object *i1, Object *i2)
+static bool Int_eq(Object *i1, Object *i2)
 {
     IntClass *new1 = (IntClass *)i1;
     IntClass *new2 = (IntClass *)i2;
 
-    return new(
-        Int,
-        new1->i == new2->i
-    );
+    return new1->i == new2->i;
 }
 
-static Object *Int_lt(Object *i1, Object *i2)
+static bool Int_lt(Object *i1, Object *i2)
 {
     IntClass *new1 = (IntClass *)i1;
     IntClass *new2 = (IntClass *)i2;
 
-    return new(
-        Int,
-        new1->i < new2->i
-    );
+    return new1->i < new2->i;
 }
 
-static Object *Int_gt(Object *i1, Object *i2)
+static bool Int_gt(Object *i1, Object *i2)
 {
     IntClass *new1 = (IntClass *)i1;
     IntClass *new2 = (IntClass *)i2;
 
-    return new(
-        Int,
-        new1->i > new2->i
-    );
+    return new1->i > new2->i;
 }
 
 static const IntClass _description = {

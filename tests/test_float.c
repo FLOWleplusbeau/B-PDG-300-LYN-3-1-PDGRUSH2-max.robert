@@ -106,8 +106,8 @@ Test(Float_eq, test_int_eq)
 
 Test(Float_gt, test_int_gt)
 {
-    FloatClass *float_obj1 = new(Float, 2);
-    FloatClass *float_obj2 = new(Float, 1);
+    FloatClass *float_obj1 = new(Float, 2.0);
+    FloatClass *float_obj2 = new(Float, 1.0);
 
     cr_assert(gt(float_obj1, float_obj2));
 
@@ -117,8 +117,8 @@ Test(Float_gt, test_int_gt)
 
 Test(Float_lt, test_int_lt)
 {
-    FloatClass *float_obj1 = new(Float, 1);
-    FloatClass *float_obj2 = new(Float, 2);
+    FloatClass *float_obj1 = new(Float, 1.0);
+    FloatClass *float_obj2 = new(Float, 2.0);
 
     cr_assert(lt(float_obj1, float_obj2));
 
