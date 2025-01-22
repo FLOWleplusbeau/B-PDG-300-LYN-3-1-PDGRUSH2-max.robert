@@ -26,7 +26,7 @@ static void Int_dtor(IntClass *this)
     (void)this;
 }
 
-static char *Int_to_str(IntClass *this)
+static char *Int_str(IntClass *this)
 {
     return NULL;
 }

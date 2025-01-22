@@ -26,7 +26,7 @@ Test(Vertex_dtor, test_delete_vertex)
     delete(vertex);
 }
 
-Test(Vertex_to_string, test_vertex_to_string)
+Test(Vertex_str, test_vertex_str)
 {
     Object *vertex = new(Vertex, 42, -42, 84);
     char *str = str(vertex);
@@ -36,7 +36,7 @@ Test(Vertex_to_string, test_vertex_to_string)
     delete(vertex);
 }
 
-Test(Vertex_to_string, test_vertex_to_string_big_int)
+Test(Vertex_str, test_vertex_str_big_int)
 {
     Object *vertex = new(Vertex, 123456789, -123456789, 123456789);
     char *str = str(vertex);
@@ -46,7 +46,7 @@ Test(Vertex_to_string, test_vertex_to_string_big_int)
     delete(vertex);
 }
 
-Test(Vertex_addition, test_vertex_addition)
+Test(Vertex_add, test_vertex_add)
 {
     Object *vertex1 = new(Vertex, 1, 1, 1);
     Object *vertex2 = new(Vertex, 1, 1, 1);
@@ -60,7 +60,7 @@ Test(Vertex_addition, test_vertex_addition)
     delete(vertex3);
 }
 
-Test(Vertex_subtraction, test_vertex_subtraction)
+Test(Vertex_sub, test_vertex_sub)
 {
     Object *vertex1 = new(Vertex, 1, 1, 1);
     Object *vertex2 = new(Vertex, 1, 1, 1);
