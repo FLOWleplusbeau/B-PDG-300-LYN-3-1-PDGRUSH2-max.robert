@@ -28,7 +28,12 @@ static void Int_dtor(IntClass *this)
 
 static char *Int_str(IntClass *this)
 {
-    return NULL;
+    char *ans;
+
+    asprintf(&ans, "<%s (%d)>",
+    this->base.__name__,
+    this->i);
+    return ans;
 }
 
 static Object *Int_add(Object *i1, Object *i2)
