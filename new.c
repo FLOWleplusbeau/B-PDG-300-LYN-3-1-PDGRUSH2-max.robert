@@ -17,14 +17,13 @@ Object *new(const Class *class, ...)
 
     if (!class)
         raise("Class is NULL");
-    if (!class->__ctor__)
-        raise("Class has not constructor");
     ptr = malloc(class->__size__);
     if (!ptr)
         raise("Out of memory");
     va_start(args, class);
     memcpy(ptr, class, class->__size__);
-    class->__ctor__(ptr, &args);
+    if (class->__ctor__)
+        class->__ctor__(ptr, &args);
     va_end(args);
     return ptr;
 }
@@ -36,7 +35,7 @@ Object *va_new(const Class *class, va_list* ap)
 
 void delete(Object *ptr)
 {
-    if (((Class *)ptr)->__dtor__ != NULL)
+    if (((Class *)ptr)->__dtor__)
         ((Class *)ptr)->__dtor__(ptr);
     free(ptr);
 }
