@@ -74,6 +74,8 @@ static Object *Int_div(Object *i1, Object *i2)
     IntClass *new1 = (IntClass *)i1;
     IntClass *new2 = (IntClass *)i2;
 
+    if (new2->i == 0)
+        raise("Division by zero");
     return new(
         Int,
         new1->i / new2->i
