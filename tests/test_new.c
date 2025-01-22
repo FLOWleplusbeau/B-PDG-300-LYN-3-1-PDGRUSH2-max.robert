@@ -12,7 +12,7 @@
 
 #include "../include/new.h"
 #include "../include/player.h"
-
+#include "error_class.h"
 
 Test(new, test_new_player)
 {
@@ -21,8 +21,12 @@ Test(new, test_new_player)
     delete(player);
 }
 
-
 Test(new, test_new_null, .signal = SIGABRT)
 {
     Object  *player = new(NULL);
+}
+
+Test(new, test_class_no_ctor, .signal = SIGABRT)
+{
+    Object  *player = new(Error);
 }
