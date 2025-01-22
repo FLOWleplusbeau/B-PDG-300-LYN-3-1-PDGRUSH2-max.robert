@@ -60,7 +60,14 @@ static Object   *ArrayIterator_getval(ArrayIteratorClass *this)
 
 static void     ArrayIterator_setval(ArrayIteratorClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+    va_list list;
+
+    va_start(list, this);
+    if (this->_idx >= this->_array->_size)
+        raise("Index is invalid");
+    delete(this->_array->_tab[this->_idx]);
+    this->_array->_tab[this->_idx] = va_new(this->_array->_type, &list);
+    va_end(list);
 }
 
 static const ArrayIteratorClass   ArrayIteratorDescr = {
@@ -91,7 +98,15 @@ static const Class    *ArrayIterator = (const Class *)&ArrayIteratorDescr;
 
 static void     Array_ctor(ArrayClass *this, va_list *args)
 {
-    /* Fill this function for exercice 05 */
+    void *temp;
+
+    this->_size = va_arg(*args, size_t);
+    this->_type = va_arg(*args, Class *);
+    temp = va_arg(*args, void *);
+    this->_tab = malloc(sizeof(Object *) * this->_size);
+    for (int i = 0; i < this->_size; ++i) {
+        this->_tab[i] = new(this->_type, temp);
+    }
 }
 
 static void     Array_dtor(ArrayClass *this)
@@ -118,12 +133,29 @@ static Iterator *Array_end(ArrayClass *this)
 
 static Object   *Array_getitem(ArrayClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+    va_list list;
+    size_t index;
+
+    va_start(list, this);
+    index = va_arg(list, size_t);
+    va_end(list);
+    if (index >= this->_size)
+        raise("Index is invalid");
+    return this->_tab[index];
 }
 
 static void     Array_setitem(ArrayClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+    va_list list;
+    size_t index;
+
+    va_start(list, this);
+    index = va_arg(list, size_t);
+    va_end(list);
+    if (index >= this->_size)
+        raise("Index is invalid");
+    delete(this->_tab[index]);
+    this->_tab[index] = va_new(this->_type, &list);
 }
 
 static const ArrayClass   _descr = {
