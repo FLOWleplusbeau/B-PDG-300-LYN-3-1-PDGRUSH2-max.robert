@@ -9,6 +9,7 @@
 #include <criterion/internal/assert.h>
 #include <signal.h>
 #include <stdlib.h>
+#include <threads.h>
 
 #include "../include/new.h"
 #include "../include/player.h"
@@ -26,7 +27,9 @@ Test(new, test_new_null, .signal = SIGABRT)
     Object  *player = new(NULL);
 }
 
-Test(new, test_class_no_ctor, .signal = SIGABRT)
+Test(new, test_class_no_ctor)
 {
-    Object  *player = new(Error);
+    Object  *error = new(Error);
+
+    delete(error);
 }
