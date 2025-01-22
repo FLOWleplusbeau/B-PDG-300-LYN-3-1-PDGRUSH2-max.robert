@@ -41,7 +41,7 @@ static Object *Vertex_add(Object *v1, Object *v2)
 {
     VertexClass *new1 = (VertexClass *)v1;
     VertexClass *new2 = (VertexClass *)v2;
-    
+
     return new(
         Vertex,
         new1->x + new2->x,
