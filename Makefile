@@ -12,6 +12,7 @@ SRCS	=	new.c		\
 			array.c		\
 			point.c		\
 			vertex.c	\
+			char.c		\
 			int.c		\
 			float.c		\
 
