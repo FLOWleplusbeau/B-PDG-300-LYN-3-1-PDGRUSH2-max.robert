@@ -32,6 +32,7 @@ static char *Vertex_to_string(VertexClass *this)
 {
     unsigned long size  = 15 * sizeof(char) + 4 * sizeof(int);
     char *str = malloc(size);
+
     snprintf(str, size, "<Vertex (%d, %d, %d)>", this->x, this->y, this->z);
     return str;
 }
