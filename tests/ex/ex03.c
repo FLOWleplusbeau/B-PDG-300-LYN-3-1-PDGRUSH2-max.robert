@@ -10,7 +10,7 @@
 #include "../../include/point.h"
 #include "../../include/vertex.h"
 
-int         main(void)
+int main(void)
 {
     Object  *p1 = new(Point, 12, 13);
     Object  *p2 = new(Point, 2, 2);
