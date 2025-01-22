@@ -5,6 +5,7 @@
 ** Exercice 02
 */
 
+#define _GNU_SOURCE
 #include <stdio.h>
 #include <stdarg.h>
 #include "include/new.h"
@@ -29,11 +30,13 @@ static void Point_dtor(PointClass *this)
 
 static char *Point_to_string(PointClass *this)
 {
-    unsigned long size  = 12 * sizeof(char) + 2 * sizeof(int);
-    char *str = malloc(size);
+    char *ans;
 
-    snprintf(str, size, "<Point (%d, %d)>", this->x, this->y);
-    return str;
+    asprintf(&ans, "<%s (%d, %d)>",
+    this->base.__name__,
+    this->x,
+    this->y);
+    return ans;
 }
 
 static Object *Point_addition(const Object *this, const Object *other)
@@ -59,8 +62,8 @@ static const PointClass _description = {
         .__ctor__ = (ctor_t)&Point_ctor,
         .__dtor__ = (dtor_t)&Point_dtor,
         .__str__ = (to_string_t)&Point_to_string,
-        .__add__ = (binary_operator_t)&Point_addition,    /* Implement this method for exercice 03 */
-        .__sub__ = (binary_operator_t)&Point_subtractions,    /* Implement this method for exercice 03 */
+        .__add__ = (binary_operator_t)&Point_addition,
+        .__sub__ = (binary_operator_t)&Point_subtractions,
         .__mul__ = NULL,
         .__div__ = NULL,
         .__eq__ = NULL,

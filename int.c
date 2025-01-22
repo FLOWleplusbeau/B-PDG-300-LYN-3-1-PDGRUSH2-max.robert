@@ -5,6 +5,7 @@
 ** int
 */
 
+#define _GNU_SOURCE
 #include <stdio.h>
 #include <stdarg.h>
 #include "include/int.h"
@@ -27,10 +28,12 @@ static void Int_dtor(IntClass *this)
 
 static char *Int_to_string(IntClass *this)
 {
-    unsigned long size  = 12 * sizeof(char) + 2 * sizeof(int);
-    char *str = malloc(size);
-    snprintf(str, size, "<Int (%d)>", this->value);
-    return str;
+    char *ans;
+
+    asprintf(&ans, "<%s (%d)>",
+    this->base.__name__,
+    this->value);
+    return ans;
 }
 
 static const IntClass _description = {
