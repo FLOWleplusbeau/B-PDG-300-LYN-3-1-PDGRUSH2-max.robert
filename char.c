@@ -82,37 +82,28 @@ static Object *Char_div(Object *c1, Object *c2)
     );
 }
 
-static Object *Char_eq(Object *c1, Object *c2)
+static bool Char_eq(Object *c1, Object *c2)
 {
     CharClass *new1 = (CharClass *)c1;
     CharClass *new2 = (CharClass *)c2;
 
-    return new(
-        Char,
-        new1->c == new2->c
-    );
+    return new1->c == new2->c;
 }
 
-static Object *Char_lt(Object *c1, Object *c2)
+static bool Char_lt(Object *c1, Object *c2)
 {
     CharClass *new1 = (CharClass *)c1;
     CharClass *new2 = (CharClass *)c2;
 
-    return new(
-        Char,
-        new1->c < new2->c
-    );
+    return new1->c < new2->c;
 }
 
-static Object *Char_gt(Object *c1, Object *c2)
+static bool Char_gt(Object *c1, Object *c2)
 {
     CharClass *new1 = (CharClass *)c1;
     CharClass *new2 = (CharClass *)c2;
 
-    return new(
-        Char,
-        new1->c > new2->c
-    );
+    return new1->c > new2->c;
 }
 
 static const CharClass _description = {

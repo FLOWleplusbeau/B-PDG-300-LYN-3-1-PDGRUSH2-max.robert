@@ -82,37 +82,28 @@ static Object *Float_div(Object *f1, Object *f2)
     );
 }
 
-static Object *Float_eq(Object *f1, Object *f2)
+static bool Float_eq(Object *f1, Object *f2)
 {
     FloatClass *new1 = (FloatClass *)f1;
     FloatClass *new2 = (FloatClass *)f2;
 
-    return new(
-        Float,
-        new1->f == new2->f
-    );
+    return new1->f == new2->f;
 }
 
-static Object *Float_lt(Object *f1, Object *f2)
+static bool Float_lt(Object *f1, Object *f2)
 {
     FloatClass *new1 = (FloatClass *)f1;
     FloatClass *new2 = (FloatClass *)f2;
 
-    return new(
-        Float,
-        new1->f < new2->f
-    );
+    return new1->f < new2->f;
 }
 
-static Object *Float_gt(Object *f1, Object *f2)
+static bool Float_gt(Object *f1, Object *f2)
 {
     FloatClass *new1 = (FloatClass *)f1;
     FloatClass *new2 = (FloatClass *)f2;
 
-    return new(
-        Float,
-        new1->f > new2->f
-    );
+    return new1->f > new2->f;
 }
 
 static const FloatClass _description = {
