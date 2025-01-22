@@ -7,15 +7,15 @@
 
 #include "include/new.h"
 #include <stdlib.h>
+#include <string.h>
 
 Object *new(const Class *class, ...)
 {
-    Object *ptr = malloc(class->__size__);
+    Class *ptr = malloc(class->__size__);
 
-    if (!ptr) {
+    if (!ptr)
         raise("Out of memory");
-        return NULL;
-    }
+    memcpy(ptr, class, class->__size__);
     class->__ctor__(ptr, NULL);
     return ptr;
 }
