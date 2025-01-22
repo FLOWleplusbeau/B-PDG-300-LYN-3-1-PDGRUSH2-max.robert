@@ -16,7 +16,7 @@
 typedef struct
 {
     Class   base;
-    double   f;
+    float   f;
 }   FloatClass;
 
 Test(Float_ctor, test_new_float)
@@ -39,7 +39,7 @@ Test(Float_add, test_float_add)
     FloatClass *float_obj2 = new(Float, 1.0f);
     FloatClass *float_obj3 = addition(float_obj1, float_obj2);
 
-    cr_assert_eq(float_obj3->f, 1.0f + 1.0f);
+    cr_assert_eq(float_obj3->f, 1.0 + 1.0);
 
     delete(float_obj1);
     delete(float_obj2);
