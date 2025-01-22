@@ -13,7 +13,7 @@
 typedef struct
 {
     Class   base;
-    double   f;
+    float   f;
 }   FloatClass;
 
 static void Float_ctor(FloatClass *this, va_list *args)
