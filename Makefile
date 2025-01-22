@@ -20,6 +20,8 @@ TEST_SRCS	=	tests/error_class.c	\
 				tests/test_point.c	\
 				tests/test_vertex.c	\
 				tests/test_int.c	\
+				tests/test_char.c	\
+				tests/test_float.c	\
 
 TEST_BIN	=	test
 
