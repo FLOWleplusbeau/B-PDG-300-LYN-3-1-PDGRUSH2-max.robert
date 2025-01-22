@@ -16,27 +16,27 @@
 typedef struct
 {
     Class   base;
-    double   f;
+    float   f;
 }   FloatClass;
 
-Test(Float_ctor, test_new_int)
+Test(Float_ctor, test_new_float)
 {
     Object *float_obj = new(Float, 1.0);
 
     delete(float_obj);
 }
 
-Test(Float_dtor, test_delete_int)
+Test(Float_dtor, test_delete_float)
 {
     Object *float_obj = new(Float, 1.0);
 
     delete(float_obj);
 }
 
-Test(Float_add, test_int_add)
+Test(Float_add, test_float_add)
 {
-    FloatClass *float_obj1 = new(Float, 1.0);
-    FloatClass *float_obj2 = new(Float, 1.0);
+    FloatClass *float_obj1 = new(Float, 1.0f);
+    FloatClass *float_obj2 = new(Float, 1.0f);
     FloatClass *float_obj3 = addition(float_obj1, float_obj2);
 
     cr_assert_eq(float_obj3->f, 1.0 + 1.0);
@@ -46,7 +46,7 @@ Test(Float_add, test_int_add)
     delete(float_obj3);
 }
 
-Test(Float_sub, test_int_sub)
+Test(Float_sub, test_float_sub)
 {
     FloatClass *float_obj1 = new(Float, 1.0);
     FloatClass *float_obj2 = new(Float, 1.0);
@@ -59,7 +59,7 @@ Test(Float_sub, test_int_sub)
     delete(float_obj3);
 }
 
-Test(Float_mul, test_int_mul)
+Test(Float_mul, test_float_mul)
 {
     FloatClass *float_obj1 = new(Float, 1.0);
     FloatClass *float_obj2 = new(Float, 1.0);
@@ -72,7 +72,7 @@ Test(Float_mul, test_int_mul)
     delete(float_obj3);
 }
 
-Test(Float_div, test_int_div)
+Test(Float_div, test_float_div)
 {
     FloatClass *float_obj1 = new(Float, 1.0);
     FloatClass *float_obj2 = new(Float, 1.0);
@@ -85,14 +85,14 @@ Test(Float_div, test_int_div)
     delete(float_obj3);
 }
 
-Test(Float_div, test_int_div_by_zero, .signal = SIGABRT)
+Test(Float_div, test_float_div_by_zero, .signal = SIGABRT)
 {
     FloatClass *float_obj1 = new(Float, 1.0);
     FloatClass *float_obj2 = new(Float, 0.0);
     FloatClass *float_obj3 = division(float_obj1, float_obj2);
 }
 
-Test(Float_eq, test_int_eq)
+Test(Float_eq, test_float_eq)
 {
     FloatClass *float_obj1 = new(Float, 1.0);
     FloatClass *float_obj2 = new(Float, 1.0);
@@ -104,7 +104,7 @@ Test(Float_eq, test_int_eq)
 }
 
 
-Test(Float_gt, test_int_gt)
+Test(Float_gt, test_float_gt)
 {
     FloatClass *float_obj1 = new(Float, 2.0);
     FloatClass *float_obj2 = new(Float, 1.0);
@@ -115,7 +115,7 @@ Test(Float_gt, test_int_gt)
     delete(float_obj2);
 }
 
-Test(Float_lt, test_int_lt)
+Test(Float_lt, test_float_lt)
 {
     FloatClass *float_obj1 = new(Float, 1.0);
     FloatClass *float_obj2 = new(Float, 2.0);
