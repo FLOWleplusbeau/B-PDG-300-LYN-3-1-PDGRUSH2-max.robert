@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include "include/vertex.h"
+#include "include/new.h"
 
 typedef struct
 {
@@ -31,8 +32,35 @@ static char *Vertex_to_string(VertexClass *this)
 {
     unsigned long size  = 15 * sizeof(char) + 4 * sizeof(int);
     char *str = malloc(size);
+
     snprintf(str, size, "<Vertex (%d, %d, %d)>", this->x, this->y, this->z);
     return str;
+}
+
+static Object *Vertex_add(Object *v1, Object *v2)
+{
+    VertexClass *new1 = (VertexClass *)v1;
+    VertexClass *new2 = (VertexClass *)v2;
+    
+    return new(
+        Vertex,
+        new1->x + new2->x,
+        new1->y + new2->y,
+        new1->z + new2->z
+    );
+}
+
+static Object *Vertex_sub(Object *v1, Object *v2)
+{
+    VertexClass *new1 = (VertexClass *)v1;
+    VertexClass *new2 = (VertexClass *)v2;
+    
+    return new(
+        Vertex,
+        new1->x - new2->x,
+        new1->y - new2->y,
+        new1->z - new2->z
+    );
 }
 
 static const VertexClass _description = {
@@ -42,8 +70,8 @@ static const VertexClass _description = {
         .__ctor__ = (ctor_t)&Vertex_ctor,
         .__dtor__ = (dtor_t)&Vertex_dtor,
         .__str__ = (to_string_t)&Vertex_to_string,
-        .__add__ = NULL,    /* Implement this method for exercice 03 */
-        .__sub__ = NULL,    /* Implement this method for exercice 03 */
+        .__add__ = (binary_operator_t)&Vertex_add,
+        .__sub__ = (binary_operator_t)&Vertex_sub,
         .__mul__ = NULL,
         .__div__ = NULL,
         .__eq__ = NULL,

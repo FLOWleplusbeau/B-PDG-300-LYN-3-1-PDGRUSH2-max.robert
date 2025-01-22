@@ -31,6 +31,7 @@ static char *Point_to_string(PointClass *this)
 {
     unsigned long size  = 12 * sizeof(char) + 2 * sizeof(int);
     char *str = malloc(size);
+
     snprintf(str, size, "<Point (%d, %d)>", this->x, this->y);
     return str;
 }
