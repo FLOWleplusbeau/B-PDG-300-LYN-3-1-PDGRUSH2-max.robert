@@ -126,12 +126,30 @@ static Iterator *Array_end(ArrayClass *this)
 
 static Object   *Array_getitem(ArrayClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+    va_list list;
+    size_t index;
+
+    va_start(list, this);
+    index = va_arg(list, size_t);
+    va_end(list);
+    if (index > this->_size)
+        raise("Index is invalid");
+    return this->_tab[index];
 }
 
 static void     Array_setitem(ArrayClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+    va_list list;
+    size_t index;
+    void *newValue;
+
+    va_start(list, this);
+    index = va_arg(list, size_t);
+    newValue = va_arg(list, Object *);
+    va_end(list);
+    if (index > this->_size)
+        raise("Index is invalid");
+    this->_tab[index] = newValue;
 }
 
 static const ArrayClass   _descr = {
